@@ -1,0 +1,26 @@
+# ─────────────────────────────────────────────────
+# Render Blueprint — NBNS Discord Bot
+# Docs: https://docs.render.com/blueprint-spec
+# ─────────────────────────────────────────────────
+# This deploys the bot as a BACKGROUND WORKER,
+# NOT a web service. Discord bots don't serve HTTP —
+# they maintain a WebSocket connection to Discord.
+# ─────────────────────────────────────────────────
+
+services:
+  - type: worker
+    name: nbns-bot
+    runtime: node
+    region: oregon
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/index.js
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false  # Must be set manually in Render dashboard
+      - key: OWNER_ID
+        sync: false  # Must be set manually in Render dashboard
+      - key: LOG_CHANNEL_NAME
+        value: nbns-log
+      - key: NODE_ENV
+        value: production
